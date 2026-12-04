@@ -1,0 +1,6 @@
+{
+  "name": "VyapaarOS AI",
+  "description": "Autonomous Business Decision Engine for India's Relationship-Driven SMB Economy",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
