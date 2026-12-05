@@ -3,6 +3,12 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
+import {
+  evaluateCustomerSignalWithSie,
+  getSieOverviewPayload,
+  updateSieWeights,
+  type SieRankingWeights,
+} from './server/superlinkedSie.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +36,30 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/sie/overview', (_req, res) => {
+    res.json(getSieOverviewPayload());
+  });
+
+  app.post('/api/sie/weights', (req, res) => {
+    const body = req.body as Partial<SieRankingWeights>;
+    const updatedWeights = updateSieWeights(body);
+    res.json(getSieOverviewPayload(updatedWeights));
+  });
+
+  app.post('/api/sie/evaluate', (req, res) => {
+    const { message, weights } = req.body as {
+      message?: string;
+      weights?: Partial<SieRankingWeights>;
+    };
+    if (!message || !message.trim()) {
+      res.status(400).json({ error: 'Please provide a customer message or signal to evaluate.' });
+      return;
+    }
+    const effectiveWeights = weights ? updateSieWeights(weights) : undefined;
+    const evaluation = evaluateCustomerSignalWithSie(message, effectiveWeights);
+    res.json(evaluation);
   });
 
   app.post('/api/simulate', async (req, res) => {

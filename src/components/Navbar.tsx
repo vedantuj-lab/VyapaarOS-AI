@@ -26,20 +26,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onLaunchWarRoom }) => {
             War Room
           </a>
           <a
+            href="#superlinked-sie"
+            className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 underline-offset-8 hover:underline decoration-[#00FF99]"
+          >
+            Superlinked SIE
+          </a>
+          <a
             href="#memory-graph"
             className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 underline-offset-8 hover:underline decoration-[#00D4FF]"
           >
             Memory Graph
           </a>
           <a
-            href="#agents"
-            className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 underline-offset-8 hover:underline decoration-[#A855F7]"
-          >
-            Agents
-          </a>
-          <a
             href="#simulator"
-            className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 underline-offset-8 hover:underline decoration-[#00D4FF]"
+            className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 underline-offset-8 hover:underline decoration-[#A855F7]"
           >
             Simulator
           </a>

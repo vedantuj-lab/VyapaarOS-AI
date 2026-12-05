@@ -42,6 +42,7 @@ import { OpportunityRadarSection } from './OpportunityRadarSection';
 import { RelationshipRadarSection } from './RelationshipRadarSection';
 import { DecisionTimelineSection } from './DecisionTimelineSection';
 import { BusinessMemoryGraphSection } from './BusinessMemoryGraphSection';
+import { SuperlinkedSieSection } from './SuperlinkedSieSection';
 import { WhatIfSimulatorSection } from './WhatIfSimulatorSection';
 import { ResultsSection } from './ResultsSection';
 
@@ -556,6 +557,7 @@ export const AuthenticatedWorkspace: React.FC<AuthenticatedWorkspaceProps> = ({
             <DecisionTimelineSection />
           </div>
           <BusinessMemoryGraphSection />
+          <SuperlinkedSieSection />
           <WhatIfSimulatorSection />
         </div>
       )}

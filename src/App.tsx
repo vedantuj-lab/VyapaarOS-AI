@@ -15,6 +15,7 @@ import { DecisionTimelineSection } from './components/DecisionTimelineSection';
 import { RelationshipRadarSection } from './components/RelationshipRadarSection';
 import { OpportunityRadarSection } from './components/OpportunityRadarSection';
 import { WhatIfSimulatorSection } from './components/WhatIfSimulatorSection';
+import { SuperlinkedSieSection } from './components/SuperlinkedSieSection';
 import { AgentsSection } from './components/AgentsSection';
 import { ProblemGraphSection } from './components/ProblemGraphSection';
 import { ComparisonSection } from './components/ComparisonSection';
@@ -126,9 +127,10 @@ export default function App() {
                 chapterNumber="03"
                 chapterTitle="The Intelligence"
                 phase="UNDERSTAND"
-                summary="Relationship Radar, Opportunity Discovery, and 5 Autonomous Agents surface hidden threats and cross-sell demand."
+                summary="Superlinked SIE Retrieval, Classification, Reranking, Relationship Radar, Opportunity Discovery, and Autonomous Agents."
                 accent="#00FF99"
               />
+              <SuperlinkedSieSection />
               <RelationshipRadarSection />
               <OpportunityRadarSection />
               <AgentsSection />
